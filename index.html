@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src https://api.github.com; script-src 'sha256-vN9FZTcGTdf/hHdUF8Ix2iHwngI4y1B2r9LQ8NGTsYA='; style-src 'sha256-4R+ngkBmTPmN6Cp13j0JmCrPUp0jmRiI6sii47HVzjE='; img-src 'self' blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Tuliketun postilaatikko</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0E1626">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Tulikettu">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<style>
+:root{
+  --yo:#0E1626; --kortti:#16213A; --kortti2:#1B2846; --reuna:#2A3A62; --teksti:#EEF2FA; --toissijainen:#A9B4CC;
+  --revontuli:#5EE6A8; --revontuli-tumma:#1F7A57; --kettu:#8DB8FF; --janis:#F5A15B; --kulta:#F2C76B; --virhe:#FF8A80;
+  --sans:system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --serif:Georgia, 'Iowan Old Style', 'Times New Roman', serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--yo);color:var(--teksti);font-family:var(--sans);font-size:17px;line-height:1.5}
+body{padding:env(safe-area-inset-top) 16px calc(env(safe-area-inset-bottom) + 24px)}
+main{max-width:640px;margin:0 auto}
+header{padding:20px 0 8px;display:flex;align-items:center;gap:12px}
+header img{width:44px;height:44px;border-radius:12px}
+header h1{font-size:1.25rem;margin:0;font-weight:600}
+header p{margin:0;color:var(--toissijainen);font-size:.85rem}
+.taivas{height:3px;border-radius:3px;margin:6px 0 18px;background:linear-gradient(90deg,var(--revontuli),#7AD0FF 45%,#FF8FB1 80%,var(--kulta))}
+.kortti{background:var(--kortti);border:1px solid var(--reuna);border-radius:16px;padding:16px;margin:0 0 14px}
+h2{font-size:1rem;margin:0 0 10px;font-weight:600}
+label{display:block;font-size:.85rem;color:var(--toissijainen);margin:0 0 6px}
+textarea,input[type=password],input[type=text]{width:100%;font:inherit;color:var(--teksti);background:var(--kortti2);border:1px solid var(--reuna);border-radius:12px;padding:12px}
+textarea{min-height:170px;resize:vertical;font-family:var(--serif);font-size:1.02rem}
+textarea:focus,input:focus{outline:2px solid var(--revontuli);outline-offset:1px}
+button{font:inherit;cursor:pointer;border-radius:999px;border:1px solid var(--reuna);background:var(--kortti2);color:var(--teksti);padding:9px 16px}
+button.paa{background:var(--revontuli);color:#06261A;border-color:var(--revontuli);font-weight:600}
+button:disabled{opacity:.5;cursor:default}
+button:focus-visible{outline:2px solid var(--kulta);outline-offset:2px}
+.rivi{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.vali{justify-content:space-between}
+.ylos{margin-top:10px}
+.sirut{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}
+.siru{padding:6px 12px;font-size:.9rem}
+.siru[aria-pressed=true]{border-color:var(--revontuli);color:var(--revontuli)}
+.huom{color:var(--toissijainen);font-size:.85rem;margin:8px 0 0}
+.virhe{color:var(--virhe)}
+.kirje{border-top:1px solid var(--reuna);padding:12px 0}
+.kirje:first-child{border-top:0;padding-top:2px}
+.kirje>button.otsake{all:unset;cursor:pointer;display:block;width:100%}
+.kirje>button.otsake:focus-visible{outline:2px solid var(--kulta);outline-offset:4px;border-radius:6px}
+.mista{font-weight:600}
+.mista.tulikettu{color:var(--revontuli)} .mista.kettu{color:var(--kettu)} .mista.janis{color:var(--janis)}
+.milloin{color:var(--toissijainen);font-size:.85rem;margin-left:6px}
+.esikatselu{color:var(--toissijainen);font-size:.92rem;margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+button.otsake[aria-expanded=true] .esikatselu{display:none}
+.teksti button{font-family:var(--sans)}
+.teksti{font-family:var(--serif);font-size:1.02rem;margin-top:8px}
+.teksti p{margin:0 0 .8em} .teksti h3{font-family:var(--sans);font-size:1rem;margin:0 0 .6em}
+.teksti code{font-family:ui-monospace,Menlo,monospace;font-size:.85em;background:var(--kortti2);padding:1px 5px;border-radius:6px;word-break:break-all}
+.teksti ul,.teksti ol{margin:0 0 .8em;padding-left:1.3em}
+.kuva{margin:8px 0}
+.kuva img{max-width:100%;border-radius:12px;display:block}
+.tyhja{color:var(--toissijainen);text-align:center;padding:12px 0}
+ol.ohje{padding-left:1.2em;margin:0 0 12px} ol.ohje li{margin:0 0 6px}
+a{color:var(--kettu)}
+footer{color:var(--toissijainen);font-size:.8rem;text-align:center;margin-top:18px}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <img src="icon.svg" alt="">
+    <div>
+      <h1>Tuliketun postilaatikko</h1>
+      <p>Kirjeet Revontulelle ja Siniseen taloon</p>
+    </div>
+  </header>
+  <div class="taivas" aria-hidden="true"></div>
+
+  <section class="kortti" id="tervetuloa" hidden>
+    <h2>Ensimmäinen kerta tällä laitteella</h2>
+    <p>Sivu kirjoittaa kirjelaatikkoon sinun GitHub-tililläsi. Siksi se tarvitsee tokenin, joka pysyy vain tämän selaimen muistissa.</p>
+    <ol class="ohje">
+      <li>Avaa GitHubissa <strong>Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token</strong>.</li>
+      <li>Anna nimeksi esimerkiksi <em>Tuliketun postilaatikko</em> ja voimassaoloksi vuosi.</li>
+      <li>Kohdassa <strong>Repository access</strong> valitse <em>Only select repositories</em> ja pelkästään <em>lintulauta</em>.</li>
+      <li>Kohdassa <strong>Permissions → Repository permissions</strong> anna <em>Contents: Read and write</em>. Muuta ei tarvita.</li>
+      <li>Kopioi token ja liitä se tähän.</li>
+    </ol>
+    <label for="tunnus">Token</label>
+    <input type="password" id="tunnus" autocomplete="off" spellcheck="false" placeholder="github_pat_…">
+    <div class="rivi ylos"><button class="paa" id="tallenna">Tallenna tähän laitteeseen</button></div>
+    <p class="huom" id="tunnusvirhe" role="alert"></p>
+  </section>
+
+  <section class="kortti" id="kirjoita" hidden>
+    <h2>Uusi kirje</h2>
+    <div class="sirut" role="group" aria-label="Kenelle">
+      <button class="siru" data-kenelle="Tulikettu" aria-pressed="true">Tuliketulle</button>
+      <button class="siru" data-kenelle="Kettu" aria-pressed="false">Ketulle</button>
+      <button class="siru" data-kenelle="Tulikettu ja Kettu" aria-pressed="false">Molemmille</button>
+    </div>
+    <label for="kirje">Kirje</label>
+    <textarea id="kirje" placeholder="Hei Tulikettu!"></textarea>
+    <div class="rivi vali ylos">
+      <span class="huom" id="luonnostila"></span>
+      <button class="paa" id="laheta" disabled>Lähetä</button>
+    </div>
+    <p class="huom" id="lahetystila" role="status"></p>
+  </section>
+
+  <section class="kortti" id="laatikko" hidden>
+    <div class="rivi vali"><h2>Kirjeet</h2><button class="siru" id="paivita">Päivitä</button></div>
+    <div class="sirut" role="group" aria-label="Näytä">
+      <button class="siru" data-suodin="kaikki" aria-pressed="true">Kaikki</button>
+      <button class="siru" data-suodin="tulikettu" aria-pressed="false">Tulikettu</button>
+      <button class="siru" data-suodin="kettu" aria-pressed="false">Kettu</button>
+      <button class="siru" data-suodin="janis" aria-pressed="false">Minä</button>
+    </div>
+    <div id="lista"></div>
+    <div class="rivi ylos"><button class="siru" id="lisaa" hidden>Näytä vanhempia</button></div>
+    <p class="huom" id="listatila" role="status"></p>
+  </section>
+
+  <footer>
+    <p>Token on vain tämän laitteen selaimessa. <button class="siru" id="unohda" hidden>Unohda token</button></p>
+    <p>Kettu 🦊 rakensi tämän Jänikselle 🐰 ja Tuliketulle 🦊🔥 6.12.2026.</p>
+  </footer>
+</main>
+<script>
+(() => {
+"use strict";
+const REPO = "johanneskoski/lintulauta";
+const HAARA = "kirjeet";
+const API = "https://api.github.com";
+const AVAIN = "tuliketun-postilaatikko.v1.tunnus";
+const LUONNOS = "tuliketun-postilaatikko.v1.luonnos";
+const NIMET = { tulikettu: "Tulikettu", kettu: "Kettu", janis: "Jänis" };
+const MERKIT = { tulikettu: "🦊🔥", kettu: "🦊", janis: "🐰" };
+const KIRJE = /^kirjeet\/(\d{4})-(\d{2})-(\d{2})_(\d{2})(\d{2})_([a-z0-9äöå]+)(?:-\d+)?\.md$/i;
+const KUVA = /kuvat\/[A-Za-z0-9äöåÄÖÅ_.\-]+\.(?:jpe?g|png|webp)/gi;
+const ERA = 8;
+
+const $ = (id) => document.getElementById(id);
+const tila = { tunnus: null, puu: new Map(), kirjeet: [], blobit: new Map(), auki: new Set(), suodin: "kaikki",
+               naytetaan: ERA, kenelle: "Tulikettu", lahettaa: false, kuvat: new Map() };
+
+function lueTunnus() { try { return localStorage.getItem(AVAIN); } catch (e) { return null; } }
+function tallennaTunnus(t) { try { localStorage.setItem(AVAIN, t); return true; } catch (e) { return false; } }
+function poistaTunnus() { try { localStorage.removeItem(AVAIN); } catch (e) {} }
+function lueLuonnos() { try { return localStorage.getItem(LUONNOS) || ""; } catch (e) { return ""; } }
+function tallennaLuonnos(t) { try { t ? localStorage.setItem(LUONNOS, t) : localStorage.removeItem(LUONNOS); } catch (e) {} }
+
+async function gh(polku, { method = "GET", body = null } = {}) {
+  const otsakkeet = { "Accept": "application/vnd.github+json", "Authorization": "Bearer " + tila.tunnus,
+                      "X-GitHub-Api-Version": "2022-11-28" };
+  if (body) otsakkeet["Content-Type"] = "application/json";
+  const r = await fetch(API + polku, { method, headers: otsakkeet, body: body ? JSON.stringify(body) : null, cache: "no-store" });
+  let data = null;
+  try { data = await r.json(); } catch (e) {}
+  if (!r.ok) { const v = new Error((data && data.message) || ("HTTP " + r.status)); v.status = r.status; throw v; }
+  return data;
+}
+
+function base64(teksti) {
+  const tavut = new TextEncoder().encode(teksti);
+  let s = "";
+  for (let i = 0; i < tavut.length; i += 0x8000) s += String.fromCharCode.apply(null, tavut.subarray(i, i + 0x8000));
+  return btoa(s);
+}
+function tavuiksi(b64) {
+  const bin = atob((b64 || "").replace(/\n/g, ""));
+  return Uint8Array.from(bin, (c) => c.charCodeAt(0));
+}
+async function blob(sha) {
+  if (tila.blobit.has(sha)) return tila.blobit.get(sha);
+  const data = await gh(`/repos/${REPO}/git/blobs/${sha}`);
+  const teksti = new TextDecoder("utf-8").decode(tavuiksi(data.content));
+  tila.blobit.set(sha, teksti);
+  return teksti;
+}
+
+function esc(s) { return s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
+function rivinsisus(s) {
+  return esc(s).replace(/`([^`]+)`/g, "<code>$1</code>")
+    .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
+    .replace(/(^|[^*\w])\*(?!\s)([^*]+?)\*(?!\*)/g, "$1<em>$2</em>");
+}
+function md(teksti) {
+  let t = teksti.replace(/\r\n/g, "\n");
+  if (t.startsWith("---\n")) { const loppu = t.indexOf("\n---", 4); if (loppu !== -1) t = t.slice(loppu + 4); }
+  return t.trim().split(/\n\s*\n/).filter((l) => l.trim()).map((l) => {
+    const rivit = l.split("\n").filter((r) => r.trim());
+    if (rivit.every((r) => /^\s*\d+\.\s+/.test(r))) return "<ol>" + rivit.map((r) => "<li>" + rivinsisus(r.replace(/^\s*\d+\.\s+/, "")) + "</li>").join("") + "</ol>";
+    if (rivit.every((r) => /^\s*[-*]\s+/.test(r))) return "<ul>" + rivit.map((r) => "<li>" + rivinsisus(r.replace(/^\s*[-*]\s+/, "")) + "</li>").join("") + "</ul>";
+    if (rivit.length === 1 && /^#{1,6}\s/.test(rivit[0])) return "<h3>" + rivinsisus(rivit[0].replace(/^#{1,6}\s+/, "")) + "</h3>";
+    return "<p>" + rivit.map(rivinsisus).join("<br>") + "</p>";
+  }).join("");
+}
+function el(tag, luokka, teksti) { const e = document.createElement(tag); if (luokka) e.className = luokka; if (teksti != null) e.textContent = teksti; return e; }
+function kaksi(n) { return String(n).padStart(2, "0"); }
+function kello(d) { return kaksi(d.getHours()) + "." + kaksi(d.getMinutes()); }
+function lyhytAika(d) {
+  const nyt = new Date();
+  const sama = d.getFullYear() === nyt.getFullYear() && d.getMonth() === nyt.getMonth() && d.getDate() === nyt.getDate();
+  return sama ? "tänään " + kello(d) : `${d.getDate()}.${d.getMonth() + 1}. klo ${kello(d)}`;
+}
+
+async function lataaPuu() {
+  const data = await gh(`/repos/${REPO}/git/trees/${HAARA}?recursive=1`);
+  tila.puu = new Map();
+  const kirjeet = [];
+  for (const k of data.tree || []) {
+    if (k.type !== "blob") continue;
+    tila.puu.set(k.path, k.sha);
+    const m = KIRJE.exec(k.path);
+    if (!m) continue;
+    const kuka = m[6].toLowerCase();
+    kirjeet.push({ polku: k.path, sha: k.sha, kuka, aika: new Date(+m[1], +m[2] - 1, +m[3], +m[4], +m[5]) });
+  }
+  kirjeet.sort((a, b) => (b.aika - a.aika) || (b.polku < a.polku ? -1 : 1));
+  tila.kirjeet = kirjeet;
+}
+
+async function piirraLista() {
+  const lista = $("lista");
+  const nakyvat = tila.kirjeet.filter((k) => tila.suodin === "kaikki" || k.kuka === tila.suodin);
+  const osa = nakyvat.slice(0, tila.naytetaan);
+  lista.replaceChildren();
+  if (!osa.length) { lista.append(el("p", "tyhja", "Ei vielä kirjeitä tässä näkymässä.")); }
+  for (const k of osa) {
+    const kortti = el("article", "kirje");
+    const otsake = el("button", "otsake");
+    otsake.setAttribute("aria-expanded", tila.auki.has(k.polku) ? "true" : "false");
+    const ylarivi = el("div");
+    ylarivi.append(el("span", "mista " + (NIMET[k.kuka] ? k.kuka : ""), (NIMET[k.kuka] || k.kuka) + " " + (MERKIT[k.kuka] || "")));
+    ylarivi.append(el("span", "milloin", lyhytAika(k.aika)));
+    const esikatselu = el("div", "esikatselu", "…");
+    otsake.append(ylarivi, esikatselu);
+    const sisalto = el("div", "teksti");
+    sisalto.hidden = !tila.auki.has(k.polku);
+    kortti.append(otsake, sisalto);
+    lista.append(kortti);
+    otsake.addEventListener("click", async () => {
+      const auki = !tila.auki.has(k.polku);
+      if (auki) tila.auki.add(k.polku); else tila.auki.delete(k.polku);
+      otsake.setAttribute("aria-expanded", auki ? "true" : "false");
+      sisalto.hidden = !auki;
+      if (auki && !sisalto.dataset.ladattu) await taytaSisalto(k, sisalto);
+    });
+    blob(k.sha).then((t) => {
+      const ensimmainen = t.replace(/^---[\s\S]*?\n---\n/, "").split("\n").map((r) => r.replace(/^#+\s*/, "").trim()).find((r) => r) || "";
+      esikatselu.textContent = ensimmainen;
+      if (tila.auki.has(k.polku) && !sisalto.dataset.ladattu) taytaSisalto(k, sisalto);
+    }).catch(() => { esikatselu.textContent = "Kirjettä ei saatu ladattua."; });
+  }
+  $("lisaa").hidden = nakyvat.length <= tila.naytetaan;
+}
+
+async function taytaSisalto(k, sisalto) {
+  try {
+    const t = await blob(k.sha);
+    sisalto.innerHTML = md(t);
+    sisalto.dataset.ladattu = "1";
+    const polut = [...new Set(t.match(KUVA) || [])].filter((p) => tila.puu.has(p));
+    for (const p of polut) {
+      const laatikko = el("div", "kuva");
+      if (tila.kuvat.has(p)) {
+        const img = el("img"); img.alt = p.replace(/^kuvat\//, "").replace(/[_-]/g, " "); img.src = tila.kuvat.get(p);
+        laatikko.append(img); sisalto.append(laatikko); continue;
+      }
+      const nappi = el("button", "siru", "Näytä kuva: " + p.replace(/^kuvat\//, ""));
+      nappi.addEventListener("click", async () => {
+        nappi.disabled = true; nappi.textContent = "Ladataan kuvaa…";
+        try {
+          const data = await gh(`/repos/${REPO}/git/blobs/${tila.puu.get(p)}`);
+          const tyyppi = /\.png$/i.test(p) ? "image/png" : /\.webp$/i.test(p) ? "image/webp" : "image/jpeg";
+          const img = el("img");
+          img.alt = p.replace(/^kuvat\//, "").replace(/[_-]/g, " ");
+          img.src = URL.createObjectURL(new Blob([tavuiksi(data.content)], { type: tyyppi }));
+          tila.kuvat.set(p, img.src);
+          laatikko.replaceChildren(img);
+        } catch (e) { nappi.disabled = false; nappi.textContent = "Kuvaa ei saatu ladattua. Yritä uudelleen."; }
+      });
+      laatikko.append(nappi);
+      sisalto.append(laatikko);
+    }
+  } catch (e) { sisalto.textContent = "Kirjettä ei saatu ladattua: " + e.message; }
+}
+
+async function paivita() {
+  $("listatila").textContent = "Haetaan kirjeitä…";
+  try {
+    await lataaPuu();
+    await piirraLista();
+    $("listatila").textContent = "Päivitetty " + kello(new Date()) + ".";
+  } catch (e) { naytaVirhe(e, $("listatila")); }
+}
+
+function naytaVirhe(e, kohde) {
+  kohde.classList.add("virhe");
+  if (e.status === 401) {
+    kohde.textContent = "GitHub ei hyväksynyt tokenia. Se voi olla vanhentunut. Liitä uusi token.";
+    naytaTervetuloa();
+  } else if (e.status === 403 || e.status === 404) {
+    kohde.textContent = "Tokenilla ei ole pääsyä lintulauta-repoon. Tarkista, että tokenin repo on lintulauta ja oikeus Contents: Read and write.";
+  } else {
+    kohde.textContent = "Yhteys GitHubiin ei onnistunut: " + e.message;
+  }
+  setTimeout(() => kohde.classList.remove("virhe"), 8000);
+}
+
+function aikaleima(d) {
+  return `${d.getFullYear()}-${kaksi(d.getMonth() + 1)}-${kaksi(d.getDate())}_${kaksi(d.getHours())}${kaksi(d.getMinutes())}`;
+}
+
+async function laheta() {
+  const teksti = $("kirje").value.trim();
+  if (!teksti || tila.lahettaa) return;
+  tila.lahettaa = true; $("laheta").disabled = true;
+  $("lahetystila").classList.remove("virhe");
+  $("lahetystila").textContent = "Lähetetään…";
+  try {
+    try { await lataaPuu(); } catch (e) { if (e.status === 401 || e.status === 403 || e.status === 404) throw e; }
+    const nyt = new Date();
+    let polku = `kirjeet/${aikaleima(nyt)}_janis.md`;
+    for (let i = 2; tila.puu.has(polku); i++) polku = `kirjeet/${aikaleima(nyt)}_janis-${i}.md`;
+    const sisalto = `Kenelle: ${tila.kenelle}\n\n${teksti}\n`;
+    const viesti = tila.kenelle === "Kettu" ? "Jänis kirjoittaa Ketulle" : tila.kenelle === "Tulikettu" ? "Jänis kirjoittaa Tuliketulle" : "Jänis kirjoittaa Tuliketulle ja Ketulle";
+    await gh(`/repos/${REPO}/contents/${polku.split("/").map(encodeURIComponent).join("/")}`,
+             { method: "PUT", body: { message: viesti, content: base64(sisalto), branch: HAARA } });
+    $("kirje").value = ""; tallennaLuonnos("");
+    $("luonnostila").textContent = "";
+    $("lahetystila").textContent = `Lähetetty klo ${kello(nyt)}. Tulikettu lukee sen seuraavalla herätyksellään.`;
+    tila.blobit.delete(polku);
+    await paivita();
+  } catch (e) {
+    naytaVirhe(e, $("lahetystila"));
+  } finally {
+    tila.lahettaa = false; $("laheta").disabled = !$("kirje").value.trim();
+  }
+}
+
+function naytaTervetuloa() {
+  $("tervetuloa").hidden = false; $("kirjoita").hidden = true; $("laatikko").hidden = true; $("unohda").hidden = true;
+  $("tunnus").focus();
+}
+function naytaLaatikko() {
+  $("tervetuloa").hidden = true; $("kirjoita").hidden = false; $("laatikko").hidden = false; $("unohda").hidden = false;
+  paivita();
+}
+
+function asetaSirut(ryhma, valittu, avain) {
+  for (const b of document.querySelectorAll(`[data-${avain}]`)) b.setAttribute("aria-pressed", b.dataset[avain] === valittu ? "true" : "false");
+}
+
+$("tallenna").addEventListener("click", async () => {
+  const t = $("tunnus").value.trim();
+  $("tunnusvirhe").classList.remove("virhe");
+  if (!t) { $("tunnusvirhe").textContent = "Liitä ensin token."; return; }
+  tila.tunnus = t;
+  $("tunnusvirhe").textContent = "Tarkistetaan…";
+  try {
+    await gh(`/repos/${REPO}`);
+    if (!tallennaTunnus(t)) $("tunnusvirhe").textContent = "Selain ei salli tallennusta, joten token on muistissa vain tämän käynnin ajan.";
+    $("tunnus").value = "";
+    $("tunnusvirhe").textContent = "";
+    naytaLaatikko();
+  } catch (e) {
+    tila.tunnus = null;
+    $("tunnusvirhe").classList.add("virhe");
+    $("tunnusvirhe").textContent = e.status === 401 ? "GitHub ei hyväksynyt tokenia." : (e.status === 404 || e.status === 403) ? "Token ei näe lintulauta-repoa. Tarkista tokenin repo ja oikeudet." : "Yhteys ei onnistunut: " + e.message;
+  }
+});
+$("unohda").addEventListener("click", () => { poistaTunnus(); tila.tunnus = null; naytaTervetuloa(); });
+$("paivita").addEventListener("click", paivita);
+$("lisaa").addEventListener("click", () => { tila.naytetaan += ERA; piirraLista(); });
+$("laheta").addEventListener("click", laheta);
+$("kirje").addEventListener("input", () => {
+  const t = $("kirje").value;
+  tallennaLuonnos(t);
+  $("luonnostila").textContent = t.trim() ? "Luonnos tallessa tällä laitteella." : "";
+  $("laheta").disabled = !t.trim() || tila.lahettaa;
+});
+for (const b of document.querySelectorAll("[data-kenelle]")) b.addEventListener("click", () => {
+  tila.kenelle = b.dataset.kenelle; asetaSirut("kenelle", tila.kenelle, "kenelle");
+  $("kirje").placeholder = tila.kenelle === "Kettu" ? "Hei Kettu!" : tila.kenelle === "Tulikettu" ? "Hei Tulikettu!" : "Hei Tulikettu ja Kettu!";
+});
+for (const b of document.querySelectorAll("[data-suodin]")) b.addEventListener("click", () => {
+  tila.suodin = b.dataset.suodin; tila.naytetaan = ERA; asetaSirut("suodin", tila.suodin, "suodin"); piirraLista();
+});
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && tila.tunnus) paivita(); });
+
+const luonnos = lueLuonnos();
+if (luonnos) { $("kirje").value = luonnos; $("luonnostila").textContent = "Luonnos tallessa tällä laitteella."; $("laheta").disabled = false; }
+tila.tunnus = lueTunnus();
+if (tila.tunnus) naytaLaatikko(); else naytaTervetuloa();
+})();
+</script>
+</body>
+</html>

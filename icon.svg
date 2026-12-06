@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="taivas" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0A1120"/>
+      <stop offset="1" stop-color="#1B2846"/>
+    </linearGradient>
+    <radialGradient id="kipina" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#FFE3B0"/>
+      <stop offset="0.45" stop-color="#F5A15B"/>
+      <stop offset="1" stop-color="#F5A15B" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#taivas)"/>
+  <circle cx="92" cy="86" r="5" fill="#EEF2FA" opacity=".8"/>
+  <circle cx="410" cy="70" r="4" fill="#EEF2FA" opacity=".7"/>
+  <circle cx="300" cy="58" r="3" fill="#EEF2FA" opacity=".6"/>
+  <circle cx="186" cy="48" r="3" fill="#EEF2FA" opacity=".5"/>
+  <path d="M34 214 C140 112 270 236 478 118" stroke="#5EE6A8" stroke-width="38" fill="none" stroke-linecap="round" opacity=".88"/>
+  <path d="M34 262 C168 186 304 286 478 188" stroke="#FF8FB1" stroke-width="22" fill="none" stroke-linecap="round" opacity=".55"/>
+  <rect x="128" y="300" width="256" height="160" rx="20" fill="#EEF2FA"/>
+  <path d="M140 314 L256 396 L372 314" stroke="#16213A" stroke-width="16" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="384" cy="300" r="58" fill="url(#kipina)"/>
+  <circle cx="384" cy="300" r="15" fill="#FFE3B0"/>
+</svg>
